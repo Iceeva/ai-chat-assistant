@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════
+   ChatGPT-Inspired Global Styles
+   ═══════════════════════════════════════════════════ */
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply font-sans text-gpt-text bg-gpt-dark;
+    overflow: hidden;
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  #root {
+    height: 100%;
+  }
+
+  /* Scrollbar — ChatGPT style */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.1);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255,255,255,0.2);
+  }
+
+  /* Light mode scrollbar */
+  .light ::-webkit-scrollbar-thumb {
+    background: rgba(0,0,0,0.15);
+  }
+  .light ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0,0,0,0.25);
+  }
+}
+
+@layer components {
+  /* Sidebar */
+  .sidebar-item {
+    @apply flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm
+           text-gpt-text-secondary hover:bg-gpt-hover transition-colors
+           cursor-pointer select-none;
+  }
+  .sidebar-item.active {
+    @apply bg-gpt-hover text-white;
+  }
+
+  /* Chat message prose */
+  .chat-prose {
+    @apply text-[15px] leading-7;
+  }
+  .chat-prose p {
+    @apply mb-3 last:mb-0;
+  }
+  .chat-prose ul, .chat-prose ol {
+    @apply ml-6 mb-3 space-y-1;
+  }
+  .chat-prose ul { list-style-type: disc; }
+  .chat-prose ol { list-style-type: decimal; }
+  .chat-prose li { @apply pl-1; }
+  .chat-prose strong { @apply font-semibold; }
+  .chat-prose em { @apply italic; }
+  .chat-prose a {
+    @apply text-gpt-green underline underline-offset-2 hover:text-gpt-green-hover;
+  }
+  .chat-prose h1, .chat-prose h2, .chat-prose h3 {
+    @apply font-semibold mt-4 mb-2;
+  }
+  .chat-prose h1 { @apply text-xl; }
+  .chat-prose h2 { @apply text-lg; }
+  .chat-prose h3 { @apply text-base; }
+  .chat-prose blockquote {
+    @apply border-l-2 border-gpt-border pl-4 italic text-gpt-text-secondary mb-3;
+  }
+  .chat-prose table {
+    @apply w-full border-collapse mb-3;
+  }
+  .chat-prose th, .chat-prose td {
+    @apply border border-gpt-border px-3 py-2 text-sm text-left;
+  }
+  .chat-prose th {
+    @apply bg-gpt-hover font-semibold;
+  }
+
+  /* Inline code */
+  .chat-prose code:not(pre code) {
+    @apply bg-gpt-hover px-1.5 py-0.5 rounded text-[13px] font-mono;
+  }
+
+  /* Code block container */
+  .code-block-wrapper {
+    @apply rounded-xl overflow-hidden mb-3 border border-gpt-border;
+  }
+  .code-block-header {
+    @apply flex items-center justify-between px-4 py-2
+           bg-gpt-sidebar text-xs text-gpt-text-secondary;
+  }
+  .code-block-header button {
+    @apply flex items-center gap-1.5 text-xs text-gpt-text-secondary
+           hover:text-white transition-colors;
+  }
+
+  /* Input area */
+  .chat-input {
+    @apply w-full resize-none bg-transparent text-gpt-text text-[15px]
+           placeholder-gpt-text-secondary/50 focus:outline-none
+           leading-6 max-h-[200px] overflow-y-auto;
+  }
+
+  /* Typing dots */
+  .typing-dot {
+    @apply w-2 h-2 rounded-full bg-gpt-text-secondary;
+    animation: bounceDot 1.4s ease-in-out infinite;
+  }
+  .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+  /* Toast */
+  .toast-custom {
+    @apply bg-gpt-sidebar text-gpt-text border border-gpt-border rounded-xl
+           px-4 py-3 text-sm shadow-2xl;
+  }
+
+  /* Modal overlay */
+  .modal-overlay {
+    @apply fixed inset-0 bg-black/60 backdrop-blur-sm z-50
+           flex items-center justify-center p-4;
+  }
+
+  /* Admin stat card */
+  .stat-card {
+    @apply bg-gpt-input rounded-2xl p-5 border border-gpt-border/50;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
+/* Light mode overrides */
+.light body,
+.light #root {
+  @apply bg-white text-gray-800;
+}
