@@ -1,4 +1,4 @@
-Project: ERP System
+Project: ai-chat-assistant
 
 Author:
 Evarice Eziou
